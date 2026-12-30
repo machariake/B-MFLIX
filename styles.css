@@ -1894,3 +1894,33 @@ button {
   display: block;
   background: #000;
 }
+
+/* Casper (XCASPER SPACE): Live TV, Sports, full playback */
+.casper-tab { padding: 10px 18px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: all var(--transition); }
+.casper-tab:hover, .casper-tab.active { color: var(--text-primary); }
+.casper-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 14px 0 18px; }
+.casper-controls label { display: flex; flex-direction: column; gap: 6px; font-size: 0.8rem; color: var(--text-secondary); font-weight: 700; }
+.casper-controls input[type="search"] { padding: 10px 14px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--border-subtle); color: var(--text-primary); min-width: 200px; }
+.casper-source-toggle { display: flex; gap: 8px; }
+.casper-channel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.casper-channel-card { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 12px; border-radius: 16px; background: rgba(255,255,255,0.04); border: 1px solid var(--border-subtle); color: var(--text-primary); cursor: pointer; text-align: center; transition: all var(--transition); }
+.casper-channel-card:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.25); }
+.casper-channel-logo { width: 72px; height: 48px; display: flex; align-items: center; justify-content: center; }
+.casper-channel-logo img { max-width: 72px; max-height: 48px; object-fit: contain; }
+.casper-channel-initial { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; background: rgba(255,255,255,0.08); }
+.casper-channel-name { font-weight: 700; font-size: 0.9rem; }
+.casper-channel-meta { font-size: 0.75rem; color: var(--text-muted, var(--text-secondary)); }
+.casper-match-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.casper-match-card { padding: 16px; border-radius: 16px; background: rgba(255,255,255,0.04); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 10px; }
+.casper-match-league { font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
+.casper-match-teams { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 700; }
+.casper-match-teams span { display: flex; align-items: center; gap: 8px; }
+.casper-match-teams img { width: 28px; height: 28px; object-fit: contain; }
+.casper-match-meta { font-size: 0.8rem; color: var(--text-muted, var(--text-secondary)); }
+.casper-watch-btn { align-self: flex-start; }
+.casper-stream-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; padding: 12px 4px 0; }
+.casper-stream-controls label { display: flex; flex-direction: column; gap: 6px; font-size: 0.8rem; color: var(--text-secondary); font-weight: 700; }
+.casper-credit { font-size: 0.78rem; color: var(--text-muted, var(--text-secondary)); margin-left: auto; }
+.casper-player-status { padding: 10px 4px 2px; font-size: 0.88rem; color: var(--text-secondary); min-height: 1.2em; }
+.casper-episode-play { margin-top: 8px; padding: 8px 14px; }
+@media (max-width: 640px) { .casper-channel-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); } .casper-match-grid { grid-template-columns: 1fr; } }

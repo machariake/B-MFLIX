@@ -27,10 +27,28 @@ Created automatically on first run (or override via environment variables `PORT`
 Catalog, search, trending, Top 10, home rows, collections, details, cast/people,
 trailers, watch providers, seasons/episodes and insights are loaded live from
 **https://cine.xspace-tech.eu.cc** through the server's allowlisted `/api/*` proxy
-(`catalogApiOrigin` in `config.json`, changeable in the admin panel). Only
-catalog/discovery/metadata routes are proxied — full-movie stream/play/download
-routes are not. Playback in the app is official YouTube trailers plus your own
-files in `videos/`. If the API is unreachable the app falls back to B&M Originals.
+(`catalogApiOrigin` in `config.json`, changeable in the admin panel). If the API
+is unreachable the app falls back to B&M Originals.
+
+## Casper APIs (XCASPER SPACE)
+
+Full playback, Live TV and live Sports use the Casper APIs through gated,
+cached, same-origin server proxies in `server/*.mjs` (clients never see
+upstream hosts or tokens; credit: **XCASPER SPACE**):
+
+- **MovieAPI** — catalog titles get a **▶ Play** button (and per-episode play
+  for TV): search/detail/play with quality + subtitle pickers and downloads
+  in the player. The fallback host is used sequentially only when the main
+  provider fails, and the CINE backup only when the provider family fails.
+- **Live TV** — TVIVU channels (Kenya default, country/category/search) and
+  PLUTO channels (10 regions, category/search) in the Live TV section.
+- **Sports** — Sportz live matches; only probe-verified `playable:true`
+  streams get a Watch live button, everything else is honest live score only.
+
+Polite-use standards are enforced server-side for every Casper call:
+60 calls/minute global, max 4 concurrent, max 2 retries (2s/5s), caches
+(search 10m, detail 1h, play 5m, captions 1d), no prewarming, subtitles only
+from `/api/play` `data.subtitles`.
 
 ## Bundled Free Film (legal full playback)
 
@@ -47,8 +65,8 @@ to a smaller 640×360 H.264/AAC MP4 for this package; the poster
 (`assets/poster-big-buck-bunny.jpg`) is a frame from the film. Keep this
 credit if you redistribute it.
 
-The Download button only appears for local / user-added / CC titles with
-their own file — never for Cine catalog titles.
+The detail Download button is for local / user-added / CC titles with their
+own file; catalog titles get quality downloads inside the Casper player.
 
 ## Self-Hosting Your Own Movies (`videos/`)
 
@@ -70,6 +88,9 @@ their own file — never for Cine catalog titles.
 | `GET` / `POST` | `/backend/reviews` | Reads or posts star ratings & reviews in `data/db.json` |
 | `GET` / `POST` | `/backend/bookings` | Reads or saves seat bookings in `data/db.json` |
 | `GET` | `/api/*` | Allowlisted catalog/discovery proxy (home, trending, top10, search, genres, providers, lists, details, people, insights, status) |
+| `GET` | `/api/catalog/search\|detail\|play`, `/api/media/stream`, `/api/playback/resolve` | MovieAPI full playback (XCASPER SPACE, gated/cached) |
+| `GET` | `/api/live-tv/*`, `/api/pluto/*` | TVIVU + PLUTO Live TV channels/watch/stream (XCASPER SPACE) |
+| `GET` | `/api/sportz/live`, `/api/sportz/match/:id`, `/api/sportz/hls/*` | Sportz live matches, playable streams only (XCASPER SPACE) |
 
 ## Writing Your Own Plugin (`plugins/*.js`)
 
