@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B&amp;M FLIX — Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .admin-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 96px 4vw 72px;
+    }
+
+    .admin-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .admin-hero h1 {
+      font-family: "Outfit", "Inter", sans-serif;
+      font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+      font-weight: 900;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-family: "Outfit", sans-serif;
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .panel {
+      padding: 24px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .panel-head h2 {
+      font-family: "Outfit", sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .panel-sub {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .item-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .item-row-info {
+      min-width: 200px;
+      flex: 1;
+    }
+
+    .item-row-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 3px;
+    }
+
+    .item-row-meta {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      word-break: break-all;
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .btn-danger {
+      background: rgba(229, 9, 20, 0.16);
+      border: 1px solid rgba(229, 9, 20, 0.45);
+      color: #ff8088;
+    }
+
+    .btn-danger:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .inline-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .inline-form input {
+      flex: 1;
+      min-width: 220px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .inline-form input:focus {
+      border-color: var(--accent);
+    }
+
+    @media (max-width: 920px) {
+      .admin-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar scrolled">
+    <div class="nav-left">
+      <a href="/" class="brand">
+        <span class="brand-badge">B&amp;M</span>
+        <span class="brand-flix">FLIX</span>
+      </a>
+      <span class="hero-kicker" style="margin-bottom:0;">ADMIN CONSOLE</span>
+    </div>
+    <div class="nav-right">
+      <span class="api-status-pill" id="backendStatusPill">
+        <span class="live-dot"></span>
+        <span id="backendStatusText">Connecting…</span>
+      </span>
+      <a href="/" class="btn btn-secondary btn-sm">← Back to B&amp;M Flix</a>
+    </div>
+  </header>
+
+  <main class="admin-shell">
+    <div class="admin-hero">
+      <div>
+        <h1>B&amp;M Flix Admin Dashboard</h1>
+        <p class="section-subtitle">Manage your Catalog API URL, add or edit movies &amp; video links, hot-reload plugins, and view bookings.</p>
+      </div>
+      <button class="btn btn-secondary" id="refreshAllBtn">🔄 Refresh Dashboard</button>
+    </div>
+
+    <!-- Live Backend Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Your Saved Movies</div>
+        <div class="stat-value" id="statMovies">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Local Videos (/videos)</div>
+        <div class="stat-value" id="statVideos">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Loaded Plugins</div>
+        <div class="stat-value" id="statPlugins">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Connected APIs</div>
+        <div class="stat-value" id="statSources">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Watchlist Items</div>
+        <div class="stat-value" id="statWatchlist">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Seat Bookings</div>
+        <div class="stat-value" id="statBookings">0</div>
+      </div>
+    </div>
+
+    <!-- API Configuration Panel -->
+    <section class="panel" style="margin-bottom: 24px;">
+      <div class="panel-head">
+        <h2>🌐 Catalog API Connection (<code>config.json</code>)</h2>
+        <span class="section-subtitle">Updates live without restarting <code>node server.js</code></span>
+      </div>
+      <p class="panel-sub">Set the upstream catalog metadata API origin used by B&amp;M Flix discovery routes (<code>/api/*</code>).</p>
+      <form class="inline-form" id="configForm">
+        <input type="url" id="catalogOriginInput" placeholder="https://cine.xspace-tech.eu.cc" required />
+        <button type="submit" class="btn btn-primary">Save API URL</button>
+      </form>
+    </section>
+
+    <!-- Connected External API Sources Panel -->
+    <section class="panel" style="margin-bottom: 24px;">
+      <div class="panel-head">
+        <h2>🔌 Connected API Sources (Multiple Catalogs &amp; Feeds)</h2>
+        <span class="section-subtitle" id="savedSourcesCount">0 connected</span>
+      </div>
+      <p class="panel-sub">Add any live JSON API endpoint here, test it in real time, and browse its live items under <strong>🧩 Plugins</strong> on B&amp;M Flix.</p>
+
+      <form id="sourceForm" style="margin-bottom: 18px;">
+        <div class="form-grid" style="margin-bottom: 12px;">
+          <div class="form-field">
+            <label for="srcName">Source Name *</label>
+            <input id="srcName" type="text" placeholder="e.g., My Media API or Open Feed" required />
+          </div>
+          <div class="form-field">
+            <label for="srcDesc">Short Description</label>
+            <input id="srcDesc" type="text" placeholder="e.g., Action catalog / Indie films" />
+          </div>
+          <div class="form-field full">
+            <label for="srcUrl">JSON API Endpoint URL *</label>
+            <input id="srcUrl" type="url" placeholder="https://example.com/api/movies" required />
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <button type="button" class="btn btn-secondary" id="testSourceBtn">⚡ Test Live API</button>
+          <button type="submit" class="btn btn-primary">➕ Connect API Source</button>
+          <span id="testSourceResult" style="font-size:0.84rem; color:var(--text-secondary);"></span>
+        </div>
+      </form>
+
+      <div class="item-list" id="adminSourcesList"></div>
+    </section>
+
+    <!-- Main 2-Column Management Grid -->
+    <div class="admin-grid">
+      <!-- Add / Edit Movie & Video Link Form -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2 id="movieFormHeading">➕ Add Movie / Video Link</h2>
+          <button type="button" class="btn btn-secondary btn-sm" id="cancelEditBtn" style="display:none;">Cancel Edit</button>
+        </div>
+        <p class="panel-sub">Saved directly to <code>data/db.json</code> and immediately playable under <strong>B&amp;M Originals</strong>.</p>
+
+        <form id="adminMovieForm">
+          <input type="hidden" id="editMovieId" />
+          <div class="form-grid">
+            <div class="form-field full">
+              <label for="mTitle">Movie Title *</label>
+              <input id="mTitle" type="text" placeholder="e.g., Night Express" required />
+            </div>
+            <div class="form-field">
+              <label for="mGenre">Genre</label>
+              <select id="mGenre">
+                <option>Sci-Fi</option>
+                <option>Action</option>
+                <option>Thriller</option>
+                <option>Fantasy</option>
+                <option>Drama</option>
+                <option>Crime</option>
+                <option>Comedy</option>
+                <option>Animation</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="mYear">Year</label>
+              <input id="mYear" type="number" min="1900" max="2035" value="2026" />
+            </div>
+            <div class="form-field">
+              <label for="mDuration">Runtime</label>
+              <input id="mDuration" type="text" value="2h 00m" />
+            </div>
+            <div class="form-field">
+              <label for="mRating">Rating (1–10)</label>
+              <input id="mRating" type="number" step="0.1" min="1" max="10" value="8.5" />
+            </div>
+            <div class="form-field full">
+              <label for="mDirector">Director</label>
+              <input id="mDirector" type="text" value="B&M Studios" />
+            </div>
+            <div class="form-field full">
+              <label for="mLocalVideo">Pick Video File from <code>videos/</code> Folder</label>
+              <select id="mLocalVideo">
+                <option value="">— Select local file or paste URL below —</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <label for="mVideoUrl">Direct Video Link (.mp4 / .webm / /media/...)</label>
+              <input id="mVideoUrl" type="text" placeholder="/media/movie.mp4 or https://example.com/movie.mp4" />
+            </div>
+            <div class="form-field full">
+              <label for="mPoster">Poster Image URL (Optional)</label>
+              <input id="mPoster" type="text" placeholder="Leave blank for automatic genre artwork" />
+            </div>
+            <div class="form-field full">
+              <label for="mSynopsis">Synopsis *</label>
+              <textarea id="mSynopsis" rows="3" placeholder="Short description of the movie..." required></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" id="saveMovieBtn" style="width:100%;">Save Movie to Backend</button>
+        </form>
+      </section>
+
+      <!-- Plugins & Local Videos -->
+      <div style="display:flex; flex-direction:column; gap:24px;">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>🧩 Installed Plugins (<code>plugins/*.js</code>)</h2>
+            <button class="btn btn-primary btn-sm" id="adminReloadPluginsBtn">🔄 Reload Plugins</button>
+          </div>
+          <p class="panel-sub">Drop your own <code>.js</code> plugin files into <code>plugins/</code> and click Reload Plugins.</p>
+          <div class="item-list" id="adminPluginsList"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>🎞 Local Video Files (<code>videos/</code>)</h2>
+            <button class="btn btn-secondary btn-sm" id="rescanVideosBtn">Rescan</button>
+          </div>
+          <p class="panel-sub">Any <code>.mp4</code>, <code>.webm</code>, <code>.ogg</code>, or <code>.m3u8</code> file in <code>videos/</code> streams at <code>/media/&lt;filename&gt;</code>.</p>
+          <div class="item-list" id="adminVideosList"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Saved Movies Table -->
+    <section class="panel" style="margin-bottom: 24px;">
+      <div class="panel-head">
+        <h2>🎬 Your Saved Movies (<code>data/db.json</code>)</h2>
+        <span class="section-subtitle" id="savedMoviesCount">0 movies</span>
+      </div>
+      <div class="item-list" id="adminMoviesList"></div>
+    </section>
+
+    <!-- Seat Bookings Panel -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>🎟 Saved Premiere Seat Bookings</h2>
+        <span class="section-subtitle" id="savedBookingsCount">0 showtimes</span>
+      </div>
+      <div class="item-list" id="adminBookingsList"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="admin.js"></script>
+</body>
+</html>

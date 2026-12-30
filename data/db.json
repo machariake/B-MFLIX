@@ -1,0 +1,63 @@
+{
+  "movies": [
+    {
+      "id": "big-buck-bunny-cc",
+      "key": "local:big-buck-bunny-cc",
+      "source": "local",
+      "type": "movie",
+      "title": "Big Buck Bunny",
+      "tagline": "Free full film included — press Play Full Video.",
+      "genre": "Animation",
+      "genres": [
+        "Animation",
+        "Comedy",
+        "Family"
+      ],
+      "year": 2008,
+      "duration": "9m 56s",
+      "rating": 7.2,
+      "maturity": "PG",
+      "badge": "FREE FULL FILM • CC BY 3.0",
+      "director": "Sacha Goedegebure",
+      "cast": "Blender Foundation",
+      "audio": "Stereo AAC",
+      "poster": "assets/poster-big-buck-bunny.jpg",
+      "backdrop": "assets/poster-big-buck-bunny.jpg",
+      "videoUrl": "/media/big-buck-bunny.mp4",
+      "synopsis": "A giant, gentle rabbit takes hilarious revenge on three bullying rodents in the forest. Full film included for legal playback testing. © 2008 Blender Foundation (peach.blender.org), licensed under Creative Commons Attribution 3.0 (CC BY 3.0) — https://creativecommons.org/licenses/by/3.0/ — source: https://archive.org/details/BigBuckBunny_124 (re-encoded to a smaller 640x360 MP4 for this bundle; poster is a frame from the film).",
+      "captions": [
+        "Big Buck Bunny — free full film, CC BY 3.0 © Blender Foundation."
+      ]
+    }
+  ],
+  "watchlist": [
+    {
+      "key": "movie:438631",
+      "id": 438631,
+      "source": "api",
+      "type": "movie",
+      "title": "Dune",
+      "tagline": "",
+      "genre": "Science Fiction",
+      "genres": [
+        "Science Fiction",
+        "Adventure"
+      ],
+      "year": 2021,
+      "duration": "HD",
+      "rating": 7.787,
+      "maturity": "PG-13",
+      "badge": "LIVE HD",
+      "poster": "https://image.tmdb.org/t/p/w500/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/zRKQW58MBEY078AxkHxEJzUskCl.jpg",
+      "synopsis": "Paul Atreides, a brilliant and gifted young man born into a great destiny beyond his understanding, must travel to the most dangerous planet in the universe to ensure the future of his family and his people. As malevolent forces explode into conflict over the planet's exclusive supply of the most precious resource in existence - a commodity capable of unlocking humanity's greatest potential - only those who can conquer their fear will survive.",
+      "captions": [
+        "\"Now featuring Dune on B&M Flix.\"",
+        "\"Paul Atreides, a brilliant and gifted young man born into a great destiny beyond his understand...\"",
+        "DUNE — Live via CINE API."
+      ]
+    }
+  ],
+  "reviews": {},
+  "bookings": {}
+}
