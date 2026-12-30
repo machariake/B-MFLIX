@@ -23,6 +23,8 @@
           <li><a href="#catalog-section" data-nav-mode="top10">Top 10</a></li>
           <li><a href="#catalog-section" data-nav-mode="popular">Movies</a></li>
           <li><a href="#catalog-section" data-nav-mode="series">TV Series</a></li>
+          <li><a href="#live-tv-section" data-casper-nav="live">Live TV</a></li>
+          <li><a href="#sports-section" data-casper-nav="sports">Sports</a></li>
           <li><a href="#mylist-section">My List</a></li>
         </ul>
       </nav>
@@ -102,6 +104,8 @@
       <button class="cat-tab" data-mode="series">📺 TV Series</button>
       <button class="cat-tab" data-mode="originals">✨ B&amp;M Originals</button>
       <button class="cat-tab" data-mode="plugins">🧩 Plugins</button>
+      <button class="casper-tab" data-casper-nav="live">📡 Live TV</button>
+      <button class="casper-tab" data-casper-nav="sports">⚽ Sports</button>
     </div>
 
     <!-- Browse by Official Streaming Provider -->
@@ -151,6 +155,44 @@
       </div>
     </section>
 
+    <!-- Live TV: TVIVU + PLUTO via XCASPER SPACE -->
+    <section class="section" id="live-tv-section" style="display: none;">
+      <div class="section-header">
+        <h2 class="section-title">📡 Live TV</h2>
+        <span class="section-subtitle" id="liveTvStatus">Channels via XCASPER SPACE</span>
+      </div>
+      <div class="casper-controls">
+        <div class="casper-source-toggle" role="tablist" aria-label="Live TV source">
+          <button type="button" class="genre-pill active" data-live-source="tvivu">TVIVU</button>
+          <button type="button" class="genre-pill" data-live-source="pluto">PLUTO</button>
+        </div>
+        <label id="liveTvCountryWrap">Country
+          <select id="liveTvCountrySelect" class="region-select" aria-label="Live TV country"></select>
+        </label>
+        <label id="plutoRegionWrap" style="display: none;">Region
+          <select id="plutoRegionSelect" class="region-select" aria-label="PLUTO region"></select>
+        </label>
+        <label>Category
+          <select id="liveTvCategorySelect" class="region-select" aria-label="Live TV category"></select>
+        </label>
+        <input type="search" id="liveTvSearchInput" placeholder="Search channels..." autocomplete="off" aria-label="Search channels" />
+      </div>
+      <div class="casper-channel-grid" id="liveTvGrid"></div>
+      <div class="load-more-wrap"><button class="btn btn-secondary" id="liveTvMoreBtn" style="display: none;">Load More Channels</button></div>
+    </section>
+
+    <!-- Live Sports via XCASPER SPACE (Sportz) -->
+    <section class="section" id="sports-section" style="display: none;">
+      <div class="section-header">
+        <h2 class="section-title">⚽ Live Sports</h2>
+        <span class="section-subtitle" id="sportsStatus">Live matches via XCASPER SPACE</span>
+      </div>
+      <div class="casper-controls">
+        <button type="button" class="btn btn-secondary" id="sportsRefreshBtn">🔄 Refresh live matches</button>
+      </div>
+      <div class="casper-match-grid" id="sportsGrid"></div>
+    </section>
+
     <!-- My List Watchlist -->
     <section class="section" id="mylist-section">
       <div class="section-header">
@@ -167,7 +209,7 @@
       <span class="brand-badge">B&amp;M</span>
       <span class="brand-flix">FLIX</span>
     </div>
-    <p>B&amp;M Flix — Powered live by <strong>CINE API (cine.xspace-tech.eu.cc)</strong> with official trailers, cast, reviews &amp; premiere seat booking.</p>
+    <p>B&amp;M Flix — Powered live by <strong>CINE API</strong> catalog with trailers, cast &amp; reviews, plus full playback, Live TV (TVIVU &amp; PLUTO) and live Sports via <strong>XCASPER SPACE</strong>.</p>
     <p>&copy; <span id="yearNow"></span> B&amp;M Flix Studios</p>
     <p class="api-footer-status" id="apiFooterStatus"></p>
   </footer>
@@ -189,7 +231,8 @@
           <div class="insight-box" id="insightBox" style="display: none;"></div>
           <p class="modal-synopsis" id="modalSynopsis"></p>
           <div class="hero-actions" style="margin-bottom: 0;">
-            <a class="btn btn-primary" id="modalOfficialWatchLink" href="#" target="_blank" rel="noopener noreferrer">📺 Open Watch Options ↗</a>
+            <button class="btn btn-primary" id="modalPlayBtn">▶ Play</button>
+            <a class="btn btn-secondary" id="modalOfficialWatchLink" href="#" target="_blank" rel="noopener noreferrer">📺 Open Watch Options ↗</a>
             <a class="btn btn-secondary" id="modalDownloadLink" href="#" download style="display: none;">⬇ Download</a>
             <button class="btn btn-secondary" id="modalBookBtn">🎟 Book Seats</button>
             <button class="btn btn-secondary" id="modalListBtn">+ My List</button>
@@ -276,10 +319,13 @@
     <div class="player-dialog">
       <button class="modal-close" data-close-modal="localVideoModal" aria-label="Close video">&times;</button>
       <div class="local-video-header">
-        <span class="hero-kicker" style="margin-bottom:0;">MY MEDIA SERVER</span>
+        <span class="hero-kicker" id="casperPlayerKicker" style="margin-bottom:0;">MY MEDIA SERVER</span>
         <h3 id="localVideoTitle" style="font-family:'Outfit',sans-serif; font-size:1.25rem;"></h3>
       </div>
-      <video id="localVideoEl" class="local-video-el" controls playsinline></video>
+      <video id="localVideoEl" class="local-video-el" controls playsinline crossorigin="anonymous"></video>
+      <iframe id="casperEmbedEl" class="local-video-el" style="display:none;border:0;" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Live stream"></iframe>
+      <div class="casper-stream-controls" id="casperStreamControls"></div>
+      <div class="casper-player-status" id="casperPlayerStatus" role="status" aria-live="polite"></div>
     </div>
   </div>
 
@@ -417,6 +463,8 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="app.js"></script>
+  <script src="casper.js"></script>
 </body>
 </html>

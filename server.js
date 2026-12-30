@@ -383,6 +383,8 @@ async function handleBackendApi(req, res, pathname) {
         port: PORT,
         host: HOST,
         catalogApiOrigin: UPSTREAM_ORIGIN,
+      casperApis: casperModule ? ["movieapi", "tvivu", "sportz", "pluto"] : [],
+      credit: "XCASPER SPACE",
       },
     });
   }
@@ -418,6 +420,8 @@ async function handleBackendApi(req, res, pathname) {
       backend: "B&M Flix Backend v2",
       port: PORT,
       catalogApiOrigin: UPSTREAM_ORIGIN,
+      casperApis: casperModule ? ["movieapi", "tvivu", "sportz", "pluto"] : [],
+      credit: "XCASPER SPACE",
       localVideosCount: videos.length,
       pluginsCount: loadedPlugins.size,
       sourcesCount: (db.sources || []).length,
@@ -714,6 +718,13 @@ async function handleBackendApi(req, res, pathname) {
   return sendJSON(res, 404, { status: false, message: "Unknown backend endpoint" });
 }
 
+// Casper (XCASPER SPACE) APIs: MovieAPI/TVIVU/Sportz/PLUTO gated proxies
+// (ESM modules in server/*.mjs, loaded once; no prewarm).
+let casperModule = null;
+const casperReady = import("./server/casper.mjs")
+  .then((m) => { casperModule = m; })
+  .catch((err) => console.warn("Casper APIs unavailable:", err.message));
+
 const server = http.createServer((req, res) => {
   const reqUrl = req.url || "/";
   const parsedUrl = new URL(reqUrl, `http://${HOST}:${PORT}`);
@@ -729,7 +740,19 @@ const server = http.createServer((req, res) => {
     return streamLocalVideo(req, res, pathname.replace("/media/", ""));
   }
 
-  // 3. Allowlisted Catalog Metadata Proxy (/api/*)
+  // 3. Casper APIs (MovieAPI playback, TVIVU, Sportz, PLUTO) — gated,
+  // cached, same-origin only. Checked before the CINE catalog proxy.
+  if (casperModule && casperModule.isCasperPath(pathname)) {
+    return casperModule.handleCasperRequest(req, res, pathname);
+  }
+  if (/^\/api\/(catalog|playback|cine|live-tv|sportz|pluto)\//.test(pathname) || pathname === "/api/media/stream") {
+    return casperReady.then(() => {
+      if (casperModule) return casperModule.handleCasperRequest(req, res, pathname);
+      return sendJSON(res, 502, { ok: false, error: "Casper APIs unavailable.", credit: "XCASPER SPACE" });
+    });
+  }
+
+  // 4. Allowlisted Catalog Metadata Proxy (/api/*)
   if (pathname.startsWith("/api/")) {
     if (!isAllowedCatalogPath(pathname)) {
       return sendJSON(res, 403, {
@@ -740,7 +763,7 @@ const server = http.createServer((req, res) => {
     return proxyCatalogRequest(`${UPSTREAM_ORIGIN}${reqUrl}`, res);
   }
 
-  // 4. Static Frontend Files (/admin -> admin.html)
+  // 5. Static Frontend Files (/admin -> admin.html)
   const urlPath = decodeURIComponent(pathname);
   const mappedPath = urlPath === "/" ? "index.html" : urlPath === "/admin" || urlPath === "/admin/" ? "admin.html" : urlPath;
   const filePath = path.join(ROOT, mappedPath);
@@ -748,6 +771,7 @@ const server = http.createServer((req, res) => {
     !filePath.startsWith(ROOT) ||
     filePath.startsWith(DATA_DIR) ||
     filePath.startsWith(PLUGINS_DIR) ||
+    filePath.startsWith(path.join(ROOT, "server")) ||
     filePath === CONFIG_PATH ||
     filePath === __filename
   ) {

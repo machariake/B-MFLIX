@@ -1069,8 +1069,8 @@ function renderWatchProviders(movie) {
 
   if (regionSelect) regionSelect.value = state.region;
 
-  // Download is only for local / user-added / CC titles with their own file —
-  // never for Cine catalog titles.
+  // Local download link: only local / user-added / CC titles with their
+  // own file. Catalog titles get quality downloads in the player itself.
   if (downloadLink) {
     if (movie.source === "local" && movie.videoUrl) {
       downloadLink.href = movie.videoUrl;
@@ -1935,6 +1935,7 @@ async function loadSeason(showId, seasonNum) {
               .filter(Boolean)
               .join(" • ")}</div>
             <div class="episode-overview">${escapeHTML(ep.overview || "No synopsis available yet.")}</div>
+            <button type="button" class="btn btn-primary casper-episode-play" data-casper-episode="${ep.episode}" data-casper-season="${seasonNum}">▶ Play episode</button>
           </div>
         </div>`
       )
